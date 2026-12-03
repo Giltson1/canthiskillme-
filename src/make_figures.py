@@ -185,7 +185,8 @@ def fig_genus_recall(runs, out):
         for p, v, s in zip(pos, g["mean"], err):
             ax.text(p, v + s + 0.015, f"{v:.2f}", ha="center", va="bottom", fontsize=7.5)
     counts = df.groupby("genus")["n"].first()
-    ax.set_xticks(x, [f"{gname}\n({counts[gname]} poisonous)" for gname in genera])
+    ax.set_xticks(x, [f"{gname}\nn = {counts[gname]}" for gname in genera])
+    ax.set_xlabel("Genus (n = poisonous test images)")
     ax.set_ylim(0, 1.1)
     ax.set_ylabel("Recall on poisonous test images")
     ax.set_title("Which poisonous mushrooms get caught, by genus (test set)", loc="left")
