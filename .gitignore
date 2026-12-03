@@ -5,6 +5,7 @@ data/
 DF20M-images.tar.gz
 DF20M_256/
 runs/
+figures/
 *.pt
 *.pth
 __pycache__/
