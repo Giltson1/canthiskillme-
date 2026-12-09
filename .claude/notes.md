@@ -1,6 +1,7 @@
 # Working notes (Claude memory for this project)
 
 ## How to resume in a new session
+0. **Read `experiment_briefing.md` first**: full recap of the experiment, every result (per seed), the poster contents and likely Q&A.
 1. Read `implementation_plan.md` (status + "Next session" list) and this file.
 2. Check the repo: `git log --oneline -5` (last known: `7cf33c0`, 2026-12-03; evaluate.py committed 2026-12-09 as `1951f41`) and `git status`.
 3. Ask the user for: partner feedback from the 12/3 class, the poster due date, and whether seeds 1–2 have been run on Colab.
@@ -15,7 +16,13 @@
 
 ## Deadlines
 - **Thu 2026-12-03:** checkpoint report + 5-min partner walkthrough. Done (report in `reports/`).
-- Poster: due date not recorded yet.
+- Poster: landscape 36"x24" (course page `poster_project/Machine Learning_ Poster Projects.htm`). Deadline 4 = draft for in-class peer review, Deadline 5 = presentation; dates not recorded.
+- Poster requirements (course page): question/goal, literature background, methods, results; clearly separate own results from papers' results; link or QR to GitHub; bullets over paragraphs. README must briefly describe how AI tools were used (not done yet).
+
+## Poster (draft built 2026-12-09)
+- `poster/poster.html` -> `poster/poster.pdf` via `powershell -ExecutionPolicy Bypass -File poster/build.ps1` (or `bash poster/build.sh` from Git Bash only; `bash` in PowerShell opens WSL, which has no Python). Runs src/make_poster_figures.py -> poster/figs/*.svg, then headless Chrome print-to-pdf. PC has Python 3.8 (has numpy/pandas/matplotlib) and 3.13 (does not); build.ps1 picks the one with the packages. Check page count = 1 after edits; it overflows to 2 pages easily.
+- 4 columns: Question/Background/Data | Split/Methods/Training/A's errors | Results/PR curve | Threshold table/Genus/Conclusions/Refs. Tags "Published work" vs "Our results".
+- No example mushroom photos yet (images only on Drive cache DF20M_256.tar).
 
 ## Results log
 - 2026-12-03, seed 0, 12 epochs, ~31 min/run on T4 (test set: 5,400 images, 680 poisonous):
