@@ -260,8 +260,9 @@ def main():
         optimizer.load_state_dict(state["optimizer"])
         scheduler.load_state_dict(state["scheduler"])
         scaler.load_state_dict(state["scaler"])
-        torch.set_rng_state(state["torch_rng"])
-        g.set_state(state["loader_rng"])
+        # RNG states must be CPU ByteTensors; map_location above moved them to the GPU
+        torch.set_rng_state(state["torch_rng"].cpu())
+        g.set_state(state["loader_rng"].cpu())
         start_epoch, best_val_loss, best_epoch = state["epoch"] + 1, state["best_val_loss"], state["best_epoch"]
         log_rows = pd.read_csv(log_path).to_dict("records") if os.path.exists(log_path) else []
         log_rows = [r for r in log_rows if r["epoch"] < start_epoch]  # drop a half-saved epoch
