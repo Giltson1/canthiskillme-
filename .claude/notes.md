@@ -30,7 +30,15 @@
   - Paired: caught by A only 110 vs B only 57, McNemar p = 5e-5; accuracy McNemar p = 1e-10. Observation-bootstrap 95% CI recall diff +0.078 [+0.040, +0.116], precision diff +0.109 [+0.072, +0.148].
   - Walkthrough claim VERIFIED: 88.9% of A's wrong-species predictions land on the correct poisonous/edible side; 79.5% stay in the correct genus.
   - Hardest poisonous species: Russula emetica (recall 0.33 both, confused with R. paludosa), Amanita porphyria 0.53, Amanita citrina A 0.57 / B 0.62. B beats A on A. phalloides (0.74 vs 0.69) and A. citrina.
-- Seeds 1-2 started on Colab 2026-12-09 (user running cells 1,2,3,8).
+- 2026-12-09, ALL 3 SEEDS (0,1,2) done; figures/ and figures/eval/ regenerated (mean ± std):
+  - A: recall 0.767 ± 0.004, precision 0.805 ± 0.012, accuracy 0.947 ± 0.002, AP 0.884 ± 0.005, species top-1 0.549.
+  - B: recall 0.624 ± 0.061, precision 0.776 ± 0.060, accuracy 0.929 ± 0.003, AP 0.783 ± 0.012.
+  - Per seed B recall/precision: 0.688/0.710, 0.568/0.827, 0.616/0.792. In seeds 1-2 B's precision is slightly above A's (CI of precision diff crosses 0); recall diff CI excludes 0 in every seed (+0.078, +0.204, +0.147). McNemar recall p: 5e-5, 6e-26, 8e-16.
+  - A recall at B's precision 0.820 ± 0.042; B recall at A's precision 0.584 ± 0.024.
+  - Threshold experiment: B threshold 0.198 ± 0.039 -> test recall 0.795 ± 0.005, precision 0.564 ± 0.036, 420 ± 60 false alarms (A: 127 ± 10).
+  - 88.3% ± 0.5% of A's wrong-species predictions land on the correct side.
+  - B overfits early: val loss bottoms at epoch 3-5 then rises while train loss keeps falling; kept epochs 5/3/4 (1-based). A's val loss keeps improving (kept 10/12/12). B's seed variance comes from which early epoch is kept. AP (threshold-free) is the most robust headline: A > B by ~0.10 with small std.
+  - Seed-1/2 binary runs were stopped and resumed (GPU resume bug fixed in d8917f3); their train_minutes only count post-resume time.
 
 ## Report
 - Online doc: https://claude.ai/artifact/1TQsWsKUBTXMTkES5bDDgG (private to the user; six suggested edits accepted 2026-12-03).
