@@ -2,7 +2,7 @@
 
 ## How to resume in a new session
 1. Read `implementation_plan.md` (status + "Next session" list) and this file.
-2. Check the repo: `git log --oneline -5` (last known: `7cf33c0`, 2026-12-03) and `git status`.
+2. Check the repo: `git log --oneline -5` (last known: `7cf33c0`, 2026-12-03; evaluate.py committed 2026-12-09 as `1951f41`) and `git status`.
 3. Ask the user for: partner feedback from the 12/3 class, the poster due date, and whether seeds 1–2 have been run on Colab.
 4. Run outputs live on Google Drive (`My Drive/cs445_mushrooms/runs/`), not in the repo. Local `figures/` holds the seed-0 figures (gitignored).
 
@@ -24,7 +24,13 @@
   - Baseline (always edible): accuracy 0.874, recall 0.
   - A wins on all three metrics (no trade-off). Per-genus recall A vs B: Amanita 0.79/0.76 (n=394), Mycena 0.81/0.72 (176), Agaricus 0.70/0.48 (66), Clitocybe 0.57/0.17 (23), Russula 0.33/0.33 (21).
   - B's validation recall was unstable early (0.34–0.68 over epochs 1–5); A's rose more steadily.
-- Unverified claim in the walkthrough script: most of A's species mistakes land on the correct poisonous/edible side (inferred from 54% top-1 vs 95% accuracy). Verify with test_preds.csv.
+- 2026-12-09, src/evaluate.py on seed 0 (outputs in figures/eval/, gitignored):
+  - Average precision A 0.887 vs B 0.785. A's best recall at B's precision 0.869; B's best recall at A's precision 0.562 (test-swept, upper bounds).
+  - Threshold experiment: B threshold picked on val (0.24) to match A's val recall -> test recall 0.800, precision 0.551, 443 false alarms (A: 0.766 / 0.819 / 115).
+  - Paired: caught by A only 110 vs B only 57, McNemar p = 5e-5; accuracy McNemar p = 1e-10. Observation-bootstrap 95% CI recall diff +0.078 [+0.040, +0.116], precision diff +0.109 [+0.072, +0.148].
+  - Walkthrough claim VERIFIED: 88.9% of A's wrong-species predictions land on the correct poisonous/edible side; 79.5% stay in the correct genus.
+  - Hardest poisonous species: Russula emetica (recall 0.33 both, confused with R. paludosa), Amanita porphyria 0.53, Amanita citrina A 0.57 / B 0.62. B beats A on A. phalloides (0.74 vs 0.69) and A. citrina.
+- Seeds 1-2 started on Colab 2026-12-09 (user running cells 1,2,3,8).
 
 ## Report
 - Online doc: https://claude.ai/artifact/1TQsWsKUBTXMTkES5bDDgG (private to the user; six suggested edits accepted 2026-12-03).
